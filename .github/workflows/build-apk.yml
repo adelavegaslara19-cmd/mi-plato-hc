@@ -31,7 +31,7 @@ jobs:
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Descomprimir proyecto nuevo
-        run: unzip -q mi_plato_hc_android_foto_camara_corregida-2.zip -d proyecto
+        run: unzip -q mi_plato_hc.zip -d proyecto
 
       - name: Descargar modelo gratuito
         working-directory: proyecto/mi_plato_android
