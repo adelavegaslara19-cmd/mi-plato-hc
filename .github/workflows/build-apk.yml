@@ -10,10 +10,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar el proyecto
+      - name: Descargar proyecto
         uses: actions/checkout@v4
 
-      - name: Preparar Java 17
+      - name: Preparar Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,7 +27,7 @@ jobs:
       - name: Preparar Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Instalar plataforma Android
+      - name: Instalar Android 35
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Descomprimir proyecto
@@ -42,3 +42,4 @@ jobs:
         with:
           name: mi-plato-hc-apk
           path: proyecto/mi_plato_android/app/build/outputs/apk/debug/app-debug.apk
+
