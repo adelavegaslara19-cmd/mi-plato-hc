@@ -9,7 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Descargar proyecto
         uses: actions/checkout@v4
@@ -27,14 +26,20 @@ jobs:
 
       - name: Preparar Android SDK
         uses: android-actions/setup-android@v4
-        with:
-          packages: ''
 
       - name: Instalar componentes Android
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Descomprimir proyecto
-        run: unzip -q mi_plato_hc_android_fuentes.zip -d proyecto
+      - name: Descomprimir proyecto nuevo
+        run: unzip -q mi_plato_hc_android_foto_fuentes.zip -d proyecto
+
+      - name: Descargar modelo gratuito
+        working-directory: proyecto/mi_plato_android
+        run: |
+          mkdir -p app/src/main/assets
+          curl -L --fail --retry 3 -o app/src/main/assets/food_model.tflite https://raw.githubusercontent.com/suryapamungkas/food-lens/main/assets/ml/food_model.tflite
+          curl -L --fail --retry 3 -o app/src/main/assets/labels.txt https://raw.githubusercontent.com/suryapamungkas/food-lens/main/assets/ml/labels.txt
+          test $(stat -c%s app/src/main/assets/food_model.tflite) -gt 1000000
 
       - name: Compilar APK
         working-directory: proyecto/mi_plato_android
